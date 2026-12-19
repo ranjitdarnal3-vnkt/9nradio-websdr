@@ -1,0 +1,19 @@
+{
+  "name": "9NRadio WebSDR",
+  "short_name": "9NRadio",
+  "description": "Listen \u00b7 Decode \u00b7 Explore \u2014 KiwiSDR receiver workspace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07101a",
+  "theme_color": "#08111b",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

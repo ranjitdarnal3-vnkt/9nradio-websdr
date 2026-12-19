@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111b">
+  <meta name="description" content="9NRadio — Listen, Decode, Explore. A worldwide KiwiSDR receiver workspace.">
+  <title>9NRadio WebSDR</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="9NRadio home">
+        <span class="brand-mark">9N</span>
+        <span><strong>9NRadio</strong><small>LISTEN · DECODE · EXPLORE</small></span>
+      </a>
+      <div class="top-status"><span class="status-dot"></span><span id="connectionStatus">READY · NO RECEIVER</span></div>
+      <button class="icon-btn" id="installBtn" hidden title="Install 9NRadio">⇩ <span>Install</span></button>
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle receiver panel">☰</button>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-head"><div><span class="eyebrow">RECEIVER CONTROL</span><h2>Receivers</h2></div><button class="small-add" id="showAddBtn" title="Add receiver">＋</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="receiverSearch" type="search" placeholder="Search saved receivers…" autocomplete="off"></div>
+        <div class="receiver-list" id="receiverList">
+          <div class="empty-list"><span class="empty-icon">⌁</span><strong>No receivers saved</strong><p>Add a public KiwiSDR URL to begin.</p></div>
+        </div>
+        <button class="add-receiver-btn" id="addReceiverBtn">＋ &nbsp; Add KiwiSDR receiver</button>
+        <div class="side-note"><span class="eyebrow">SUPPORTED IN THIS RELEASE</span><p>KiwiSDR web interface · Receive-only</p><p class="muted">OpenWebRX and Web-888 adapters are planned for later releases.</p></div>
+      </aside>
+
+      <main class="main">
+        <section class="welcome-row">
+          <div><span class="eyebrow">GLOBAL RECEIVER NETWORK</span><h1>WebSDR <span>Workspace</span></h1><p>Connect to public KiwiSDR receivers around the world.</p></div>
+          <div class="rx-badge"><span class="pulse"></span> RX ONLY</div>
+        </section>
+
+        <section class="tune-panel">
+          <div class="tune-label"><span class="eyebrow">QUICK TUNE</span><span class="muted">Frequency in kHz</span></div>
+          <div class="tune-controls">
+            <label class="freq-field"><span class="sr-only">Frequency in kHz</span><input id="frequency" inputmode="decimal" type="number" min="10" max="30000" step="0.001" value="7100.000"></label>
+            <select id="mode" aria-label="Demodulation mode"><option value="usb">USB</option><option value="lsb">LSB</option><option value="am">AM</option><option value="sam">SAM</option><option value="cw">CW</option><option value="nfm">NFM</option><option value="wfm">WFM</option></select>
+            <button class="tune-btn" id="tuneBtn">TUNE ↗</button>
+          </div>
+          <div class="band-shortcuts"><span>POPULAR BANDS</span><button data-freq="3690" data-mode="lsb">80m · 3690</button><button data-freq="7100" data-mode="lsb">40m · 7100</button><button data-freq="14200" data-mode="usb">20m · 14200</button><button data-freq="18100" data-mode="usb">17m · 18100</button><button data-freq="28400" data-mode="usb">10m · 28400</button></div>
+        </section>
+
+        <section class="receiver-stage" id="receiverStage">
+          <div class="stage-head"><div><span class="eyebrow">ACTIVE RECEIVER</span><h2 id="activeReceiverName">No receiver selected</h2><p id="activeReceiverUrl">Add a KiwiSDR receiver to open its live interface.</p></div><div class="stage-actions"><button class="outline-btn" id="openExternalBtn" disabled>↗ Open separately</button><button class="outline-btn danger" id="disconnectBtn" disabled>Disconnect</button></div></div>
+          <div class="receiver-frame-wrap" id="frameWrap">
+            <div class="stage-empty" id="stageEmpty">
+              <div class="radio-art">⌁</div><h3>Your receiver workspace is ready</h3>
+              <p>Connect to a public KiwiSDR using its full URL, including its port number.</p>
+              <button class="primary-btn" id="emptyAddBtn">＋ Add your first receiver</button>
+              <small>Example format: https://receiver.example.org:8073/</small>
+            </div>
+            <iframe id="receiverFrame" title="Selected KiwiSDR receiver" allow="autoplay; fullscreen" referrerpolicy="no-referrer" loading="lazy" hidden></iframe>
+          </div>
+          <div class="frame-foot"><span>9NRadio receiver workspace</span><span>Receiver audio and waterfall are supplied by the selected KiwiSDR.</span></div>
+        </section>
+
+        <section class="info-grid">
+          <article class="info-card"><span class="card-icon">⌖</span><div><strong>Worldwide listening</strong><p>Save receivers from different countries and switch between them.</p></div></article>
+          <article class="info-card"><span class="card-icon">◉</span><div><strong>Receiver-native controls</strong><p>Use the receiver's own waterfall, demodulation and audio controls.</p></div></article>
+          <article class="info-card"><span class="card-icon">▣</span><div><strong>Local favorites</strong><p>Your saved receiver list stays in this browser on this device.</p></div></article>
+        </section>
+        <footer>9NRadio <span>•</span> LISTEN <span>•</span> DECODE <span>•</span> EXPLORE <small>Independent community project · RX only</small></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="addDialog">
+    <form method="dialog" id="addForm">
+      <div class="dialog-head"><div><span class="eyebrow">RECEIVER MANAGER</span><h2>Add KiwiSDR</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <label>Receiver name<input id="receiverName" required maxlength="60" placeholder="e.g. Pokhara KiwiSDR"></label>
+      <label>Receiver URL<input id="receiverUrl" required type="url" placeholder="https://example.org:8073/"></label>
+      <p class="form-help">Enter the receiver's direct KiwiSDR web address. HTTPS receivers work best when 9NRadio is hosted on HTTPS. HTTP-only receivers may need to be opened separately because browsers block insecure embedded content.</p>
+      <div class="dialog-actions"><button class="outline-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveReceiverBtn" value="default">Save receiver</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
