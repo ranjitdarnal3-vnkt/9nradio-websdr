@@ -27,15 +27,6 @@
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       state.receivers = Array.isArray(data) ? data.filter(x => x && x.id && x.name && x.url) : [];
-      // Preload the user's Kathmandu test receiver on first run.
-      if (!state.receivers.length) {
-        state.receivers = [{
-          id: "grms-ktm-kathmandu",
-          name: "GRMS KTM — Kathmandu, Nepal",
-          url: "http://ktm.twrmon.net:8073/"
-        }];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.receivers));
-      }
     } catch { state.receivers = []; }
   }
   function persist() {
@@ -77,7 +68,7 @@
   function receiverLaunchUrl(receiver) {
     const base = normalizeUrl(receiver.url);
     const freq = Number(els.freq.value);
-    if (Number.isFinite(freq) && freq >= 10 && freq <= 30000) {
+    if (Number.isFinite(freq) && freq >= 0.010 && freq <= 30000) {
       base.searchParams.set("f", `${freq.toFixed(3)}${els.mode.value}`);
     }
     return base.toString();
@@ -143,7 +134,7 @@
   });
   $("tuneBtn").addEventListener("click", () => {
     const f = Number(els.freq.value);
-    if (!Number.isFinite(f) || f < 10 || f > 30000) return toast("Enter a frequency from 10 to 30000 kHz.");
+    if (!Number.isFinite(f) || f < 0.010 || f > 30000) return toast("Enter a frequency from 0.010 to 30000 kHz.");
     const receiver = activeReceiver();
     if (!receiver) return toast("Select a receiver first.");
     connect(receiver.id);
