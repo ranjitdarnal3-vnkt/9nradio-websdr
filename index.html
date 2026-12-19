@@ -42,11 +42,43 @@
         <section class="tune-panel">
           <div class="tune-label"><span class="eyebrow">QUICK TUNE</span><span class="muted">Frequency in kHz</span></div>
           <div class="tune-controls">
-            <label class="freq-field"><span class="sr-only">Frequency in kHz</span><input id="frequency" inputmode="decimal" type="number" min="10" max="30000" step="0.001" value="7100.000"></label>
+            <label class="freq-field"><span class="sr-only">Frequency in kHz</span><input id="frequency" inputmode="decimal" type="number" min="0.010" max="30000" step="0.001" value="7100.000"></label>
             <select id="mode" aria-label="Demodulation mode"><option value="usb">USB</option><option value="lsb">LSB</option><option value="am">AM</option><option value="sam">SAM</option><option value="cw">CW</option><option value="nfm">NFM</option><option value="wfm">WFM</option></select>
             <button class="tune-btn" id="tuneBtn">TUNE ↗</button>
           </div>
-          <div class="band-shortcuts"><span>POPULAR BANDS</span><button data-freq="3690" data-mode="lsb">80m · 3690</button><button data-freq="7100" data-mode="lsb">40m · 7100</button><button data-freq="14200" data-mode="usb">20m · 14200</button><button data-freq="18100" data-mode="usb">17m · 18100</button><button data-freq="28400" data-mode="usb">10m · 28400</button></div>
+          <div class="band-section">
+            <div class="band-section-title">SHORTWAVE BROADCAST BANDS <small>Representative tuning frequencies · kHz</small></div>
+            <div class="band-shortcuts">
+              <button data-freq="2400" data-mode="am">120m · 2300–2495</button>
+              <button data-freq="3300" data-mode="am">90m · 3200–3400</button>
+              <button data-freq="3950" data-mode="am">75m · 3900–4000</button>
+              <button data-freq="4900" data-mode="am">60m · 4750–5060</button>
+              <button data-freq="6000" data-mode="am">49m · 5900–6200</button>
+              <button data-freq="7300" data-mode="am">41m · 7200–7450</button>
+              <button data-freq="9700" data-mode="am">31m · 9400–9900</button>
+              <button data-freq="11800" data-mode="am">25m · 11600–12100</button>
+              <button data-freq="13700" data-mode="am">22m · 13570–13870</button>
+              <button data-freq="15300" data-mode="am">19m · 15100–15800</button>
+              <button data-freq="17600" data-mode="am">16m · 17480–17900</button>
+              <button data-freq="18950" data-mode="am">15m · 18900–19020</button>
+              <button data-freq="21600" data-mode="am">13m · 21450–21850</button>
+              <button data-freq="25800" data-mode="am">11m · 25670–26100</button>
+            </div>
+          </div>
+          <div class="band-section amateur-section">
+            <div class="band-section-title">AMATEUR HF · SWL <small>Listening presets</small></div>
+            <div class="band-shortcuts">
+              <button data-freq="3690" data-mode="lsb">80m · 3690</button>
+              <button data-freq="5357" data-mode="usb">60m · 5357</button>
+              <button data-freq="7100" data-mode="lsb">40m · 7100</button>
+              <button data-freq="10120" data-mode="cw">30m · 10120</button>
+              <button data-freq="14200" data-mode="usb">20m · 14200</button>
+              <button data-freq="18100" data-mode="usb">17m · 18100</button>
+              <button data-freq="21200" data-mode="usb">15m · 21200</button>
+              <button data-freq="24940" data-mode="usb">12m · 24940</button>
+              <button data-freq="28400" data-mode="usb">10m · 28400</button>
+            </div>
+          </div>
         </section>
 
         <section class="receiver-stage" id="receiverStage">
